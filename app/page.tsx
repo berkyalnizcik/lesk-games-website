@@ -15,9 +15,17 @@ export default function Home() {
           />
           <span>Lesk Games</span>
         </Link>
-        <a className="nav-link" href="mailto:byalnzck@gmail.com">
-          Contact
-        </a>
+        <div className="nav-links">
+          <a className="nav-link" href="#about">
+            About
+          </a>
+          <a className="nav-link" href="#games">
+            Games
+          </a>
+          <Link className="nav-link" href="/privacy/daily-math-puzzle">
+            Privacy
+          </Link>
+        </div>
       </nav>
 
       <section className="hero">
@@ -30,7 +38,24 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="games" aria-labelledby="games-title">
+      <section className="about" id="about" aria-labelledby="about-title">
+        <div className="section-heading">
+          <p className="eyebrow">About us</p>
+          <h2 id="about-title">Small studio, bright ideas</h2>
+        </div>
+        <div className="about-grid">
+          <p>
+            Lesk Games is an independent game studio focused on polished mobile
+            experiences that are simple to start and satisfying to master.
+          </p>
+          <p>
+            We build with curiosity, clear design, and respect for the
+            player&apos;s time—one thoughtful game at a time.
+          </p>
+        </div>
+      </section>
+
+      <section className="games" id="games" aria-labelledby="games-title">
         <div className="section-heading">
           <p className="eyebrow">Our games</p>
           <h2 id="games-title">Made for curious minds</h2>
@@ -56,7 +81,10 @@ export default function Home() {
 
       <footer>
         <span>© 2026 Lesk Games</span>
-        <a href="mailto:byalnzck@gmail.com">byalnzck@gmail.com</a>
+        <div className="footer-links">
+          <Link href="/privacy/daily-math-puzzle">Privacy</Link>
+          <a href="mailto:byalnzck@gmail.com">Contact</a>
+        </div>
       </footer>
     </main>
   );

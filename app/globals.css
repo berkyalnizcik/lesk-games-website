@@ -77,6 +77,13 @@ main {
   text-decoration: none;
 }
 
+.nav-links,
+.footer-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
 .nav-link:hover,
 .text-link:hover {
   color: var(--cyan);
@@ -132,6 +139,24 @@ h1 {
   color: var(--muted);
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
   line-height: 1.7;
+}
+
+.about {
+  padding: 24px 0 112px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 6vw, 72px);
+  max-width: 920px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.75;
+}
+
+.about-grid p {
+  margin: 0;
 }
 
 .games {
@@ -302,6 +327,11 @@ footer a {
     min-height: 78px;
   }
 
+  .nav-links {
+    gap: 14px;
+    font-size: 0.84rem;
+  }
+
   .brand img {
     width: 42px;
     height: 42px;
@@ -322,5 +352,15 @@ footer a {
 
   footer {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .nav-links .nav-link:first-child {
+    display: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 }

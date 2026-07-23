@@ -33,6 +33,7 @@ test("server-renders the Lesk Games landing page", async () => {
   const html = await response.text();
   assert.match(html, /<title>Lesk Games<\/title>/i);
   assert.match(html, /Playful ideas\./);
+  assert.match(html, /Small studio, bright ideas/);
   assert.match(html, /Daily Math Puzzle/);
   assert.match(html, /Privacy Policy/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton/i);
