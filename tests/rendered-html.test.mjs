@@ -51,3 +51,13 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /Children/);
   assert.match(html, /byalnzck@gmail\.com/);
 });
+
+test("publishes the authorized AdMob seller declaration", async () => {
+  const response = await render("/app-ads.txt");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/i);
+  assert.equal(
+    await response.text(),
+    "google.com, pub-4334396774275864, DIRECT, f08c47fec0942fa0\n",
+  );
+});
