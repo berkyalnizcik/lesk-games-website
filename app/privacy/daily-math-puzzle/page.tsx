@@ -45,7 +45,8 @@ export default function DailyMathPuzzlePrivacyPolicy() {
         <p>
           Daily Math Puzzle stores gameplay information locally on your device,
           including your optional username, settings, progress, achievements,
-          records, coin balance, and total points. This information saves your
+          records, coin balance, total points, your selected age group, and a
+          purchase-delivery record used to prevent duplicate coin credits. This information saves your
           progress and personalizes the game. LeskStudios does not currently
           operate an account system or game server that receives this
           information.
@@ -53,7 +54,8 @@ export default function DailyMathPuzzlePrivacyPolicy() {
         <p>
           The in-game <strong>Remove All Data</strong> action clears local
           profile, progress, achievement, record, and settings data. The coin
-          balance is intentionally retained by that action. Uninstalling the app
+          balance, purchase-delivery record, and advertising age-group choice
+          are intentionally retained by that action. Uninstalling the app
           clears its local app data, subject to your device and store backup
           settings.
         </p>
@@ -98,12 +100,31 @@ export default function DailyMathPuzzlePrivacyPolicy() {
 
         <h2>Children</h2>
         <p>
-          The game does not ask for a child&apos;s age and does not
-          intentionally collect personal information directly from children.
-          Parents or guardians who believe a child has provided personal
-          information can contact LeskStudios using the address below.
-          Advertising settings and store declarations will be configured to
-          match the audience selected for each published version.
+          Daily Math Puzzle is intended for children aged five and above and
+          adults. Before starting its advertising and consent flow, the game
+          asks players to choose an age group: under 13, 13–15, 16–17, or 18 and
+          over. This choice is stored on the device; the game does not collect
+          a player&apos;s full date of birth or send the selected age group to a
+          LeskStudios server. Age-appropriate advertising flags are sent to
+          Google when advertising is enabled.
+        </p>
+        <p>
+          Players under 16 receive conservative child-directed and
+          under-age-of-consent advertising treatment. Players aged 16–17 receive
+          Google&apos;s teen advertising treatment. Ad requests use Google&apos;s
+          general-audience content limit, and the app disables Google&apos;s
+          publisher first-party advertising identifier. These settings limit
+          advertising behavior; they do not mean that advertising providers
+          process no information.
+        </p>
+        <p>
+          Changing a saved minor age group to an older group requires a parent
+          or guardian review screen. A birth year entered on that screen is
+          checked temporarily, cleared, and is not saved or uploaded. This
+          screen is a local safeguard, not identity verification or a service
+          for obtaining legally verified parental consent. Parents or guardians
+          can contact LeskStudios using the address below with privacy questions
+          or concerns.
         </p>
 
         <h2>Data retention and security</h2>
