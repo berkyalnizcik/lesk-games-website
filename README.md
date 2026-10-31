@@ -1,11 +1,11 @@
-# Lesk Games Website
+# LeskStudios Website
 
-Public website for Lesk Games and the privacy-policy host for published mobile
+Public website for LeskStudios and the privacy-policy host for published mobile
 games.
 
 ## Public routes
 
-- `/` — Lesk Games studio page
+- `/` — LeskStudios studio page
 - `/privacy/daily-math-puzzle` — Daily Math Puzzle privacy policy
 
 ## Local development

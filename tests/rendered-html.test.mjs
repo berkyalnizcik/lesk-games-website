@@ -25,13 +25,13 @@ async function render(pathname = "/") {
   );
 }
 
-test("server-renders the Lesk Games landing page", async () => {
+test("server-renders the LeskStudios landing page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Lesk Games<\/title>/i);
+  assert.match(html, /<title>LeskStudios<\/title>/i);
   assert.match(html, /Playful ideas\./);
   assert.match(html, /Small studio, bright ideas/);
   assert.match(html, /Daily Math Puzzle/);

@@ -3,34 +3,34 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Lesk Games",
-    template: "%s · Lesk Games",
+    default: "LeskStudios",
+    template: "%s · LeskStudios",
   },
   description:
-    "Lesk Games creates playful, thoughtful mobile games for curious minds.",
+    "LeskStudios creates playful, thoughtful mobile games for curious minds.",
   icons: {
-    icon: "/lesk-games.jpg",
-    shortcut: "/lesk-games.jpg",
+    icon: "/lesk-studios.png",
+    shortcut: "/lesk-studios.png",
   },
   openGraph: {
-    title: "Lesk Games",
+    title: "LeskStudios",
     description:
       "Playful, thoughtful mobile games for curious minds.",
     images: [
       {
-        url: "/lesk-games-header.jpg",
+        url: "/lesk-studios-header.jpg",
         width: 4096,
         height: 2304,
-        alt: "Lesk Games",
+        alt: "LeskStudios",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lesk Games",
+    title: "LeskStudios",
     description:
       "Playful, thoughtful mobile games for curious minds.",
-    images: ["/lesk-games-header.jpg"],
+    images: ["/lesk-studios-header.jpg"],
   },
 };
 

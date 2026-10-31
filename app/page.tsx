@@ -7,13 +7,14 @@ export default function Home() {
       <nav className="site-nav" aria-label="Primary navigation">
         <Link className="brand" href="/">
           <Image
-            src="/lesk-games.jpg"
+            src="/lesk-studios.png"
             alt=""
             width={512}
             height={512}
             priority
+            unoptimized
           />
-          <span>Lesk Games</span>
+          <span>LeskStudios</span>
         </Link>
         <div className="nav-links">
           <a className="nav-link" href="#about">
@@ -33,7 +34,7 @@ export default function Home() {
         <p className="eyebrow">Independent mobile games</p>
         <h1>Playful ideas.<br />Thoughtful games.</h1>
         <p className="hero-copy">
-          Lesk Games creates approachable mobile experiences designed to make
+          LeskStudios creates approachable mobile experiences designed to make
           every short play session feel rewarding.
         </p>
       </section>
@@ -45,7 +46,7 @@ export default function Home() {
         </div>
         <div className="about-grid">
           <p>
-            Lesk Games is an independent game studio focused on polished mobile
+            LeskStudios is an independent game studio focused on polished mobile
             experiences that are simple to start and satisfying to master.
           </p>
           <p>
@@ -80,7 +81,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <span>© 2026 Lesk Games</span>
+        <span>© 2026 LeskStudios</span>
         <div className="footer-links">
           <Link href="/privacy/daily-math-puzzle">Privacy</Link>
           <a href="mailto:byalnzck@gmail.com">Contact</a>

@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Daily Math Puzzle Privacy Policy",
   description:
-    "Privacy Policy for Daily Math Puzzle, a mobile game by Lesk Games.",
+    "Privacy Policy for Daily Math Puzzle, a mobile game by LeskStudios.",
 };
 
 export default function DailyMathPuzzlePrivacyPolicy() {
@@ -14,13 +14,14 @@ export default function DailyMathPuzzlePrivacyPolicy() {
       <nav className="site-nav legal-nav" aria-label="Privacy policy navigation">
         <Link className="brand" href="/">
           <Image
-            src="/lesk-games.jpg"
+            src="/lesk-studios.png"
             alt=""
             width={512}
             height={512}
             priority
+            unoptimized
           />
-          <span>Lesk Games</span>
+          <span>LeskStudios</span>
         </Link>
         <Link className="legal-back" href="/">
           <span aria-hidden="true">←</span> Home
@@ -30,12 +31,12 @@ export default function DailyMathPuzzlePrivacyPolicy() {
       <header className="legal-hero">
         <p className="eyebrow">Daily Math Puzzle</p>
         <h1>Privacy Policy</h1>
-        <p className="legal-meta">Last updated: July 22, 2026</p>
+        <p className="legal-meta">Last updated: October 31, 2026</p>
       </header>
 
       <article className="legal-content">
         <p>
-          Daily Math Puzzle is developed by Lesk Games. This policy explains
+          Daily Math Puzzle is developed by LeskStudios. This policy explains
           what information the game and its service providers may process, why
           it is used, and the choices available to you.
         </p>
@@ -45,7 +46,7 @@ export default function DailyMathPuzzlePrivacyPolicy() {
           Daily Math Puzzle stores gameplay information locally on your device,
           including your optional username, settings, progress, achievements,
           records, coin balance, and total points. This information saves your
-          progress and personalizes the game. Lesk Games does not currently
+          progress and personalizes the game. LeskStudios does not currently
           operate an account system or game server that receives this
           information.
         </p>
@@ -88,7 +89,7 @@ export default function DailyMathPuzzlePrivacyPolicy() {
         <h2>Purchases</h2>
         <p>
           In-app purchases are processed by Google Play or Apple&apos;s App
-          Store. Lesk Games does not receive or store your full payment-card
+          Store. LeskStudios does not receive or store your full payment-card
           information. The store may provide the app with purchase status and
           transaction information needed to deliver and restore eligible
           purchases. The store&apos;s own privacy policy applies to its
@@ -100,7 +101,7 @@ export default function DailyMathPuzzlePrivacyPolicy() {
           The game does not ask for a child&apos;s age and does not
           intentionally collect personal information directly from children.
           Parents or guardians who believe a child has provided personal
-          information can contact Lesk Games using the address below.
+          information can contact LeskStudios using the address below.
           Advertising settings and store declarations will be configured to
           match the audience selected for each published version.
         </p>
@@ -131,7 +132,7 @@ export default function DailyMathPuzzlePrivacyPolicy() {
             limit advertising identifiers and permissions through Android or
             iOS settings; and
           </li>
-          <li>contact Lesk Games with a privacy request or question.</li>
+          <li>contact LeskStudios with a privacy request or question.</li>
         </ul>
 
         <h2>Changes to this policy</h2>
@@ -143,7 +144,7 @@ export default function DailyMathPuzzlePrivacyPolicy() {
 
         <section className="contact-card" aria-labelledby="contact-title">
           <h2 id="contact-title">Contact</h2>
-          <p>Lesk Games</p>
+          <p>LeskStudios</p>
           <p>
             Email: <a href="mailto:byalnzck@gmail.com">byalnzck@gmail.com</a>
           </p>
