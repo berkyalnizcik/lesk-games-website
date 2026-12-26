@@ -29,12 +29,24 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /estimate your country from your IP address/);
   assert.match(html, /even if you decline personalized ads/);
   assert.match(html, /href="https:\/\/docs\.unity\.com\/en-us\/iap\/privacy-and-consent\/overview"/);
-  assert.match(html, /purchase-delivery record, and advertising age-group choice/);
+  assert.match(html, /purchase-delivery record, advertising age-group choice, language and crash reporting preference/);
   assert.match(html, /Children/);
   assert.match(html, /under 13, 13–15, 16–17 or 18 and over/);
   assert.match(html, /skips the advertising consent form/);
   assert.match(html, /href="\/support\/daily-math-puzzle#report-ad"/);
   assert.match(html, /byalnzck@gmail\.com/);
+});
+
+test("explains age restrictions, control and retention for crash reports", async () => {
+  const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  const section = html.match(/<h2 id="crash-reports">(.+?)<h2>/)?.[1] ?? "";
+  assert.match(section, /Google Firebase Crashlytics/);
+  assert.match(section, /on by default.*16 or older/);
+  assert.match(section, /does not start before the game has an age choice or for players under 16/);
+  assert.match(section, /stack traces.*device model.*installation and session identifiers/);
+  assert.match(section, /turn off .*Crash Reports.*Settings.*reopen the game/);
+  assert.match(section, /starts deleting.*after 90 days/);
+  assert.ok(section.includes('href="https://firebase.google.com/support/privacy"'));
 });
 
 test("explains when the store connects and when a parent check appears", async () => {

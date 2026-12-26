@@ -38,8 +38,9 @@
     <p>
       The in-game <strong>Remove All Data</strong> action clears local
       profile, progress, Daily Puzzle history, achievements, records and
-      settings. It also cancels scheduled reminders. The game keeps your
-      coin balance, purchase-delivery record, and advertising age-group choice.
+      most settings. It also cancels scheduled reminders. The game keeps your
+      coin balance, purchase-delivery record, advertising age-group choice,
+      language and crash reporting preference.
       Your device may include local game data in an Android or iCloud
       backup, or transfer it when you change devices. You can manage these
       backups in your device settings. LeskStudios cannot access them.
@@ -65,6 +66,32 @@
       a time. Depending on your settings, your streak may appear on the lock
       screen. You can change the time or turn reminders off in the game&apos;s
       Settings. You can also block notifications in your device settings.
+    </p>
+
+    <h2 id="crash-reports">Crash reports</h2>
+    <p>
+      We use Google Firebase Crashlytics to find and fix crashes, errors
+      and, on Android, freezes. Reporting is on by default for players
+      who select an age group of 16 or older. It does not start before
+      the game has an age choice or for players under 16.
+    </p>
+    <p>
+      Firebase receives error messages, stack traces showing where a
+      problem occurred, the state of the game at the time, device model,
+      operating system and app versions, and installation and session
+      identifiers. It may also receive session timing and connection type
+      to measure stability. We don’t add player names, answers or account
+      IDs to reports. We don’t use these reports to target ads.
+    </p>
+    <p>
+      You can turn off <strong>Crash Reports</strong> in
+      <strong>Settings</strong> and keep playing. Close and reopen the game
+      for the change to take full effect. This setting is separate from
+      ad diagnostics and does not erase reports already sent.
+      Google starts deleting crash stack traces, extracted crash dump data
+      and associated identifiers from live systems and backups after 90 days.
+      See <a href="https://firebase.google.com/support/privacy">Firebase’s
+      data collection and retention details</a>.
     </p>
 
     <h2>Advertising and consent</h2>
@@ -202,6 +229,7 @@
     <h2>Your choices</h2>
     <ul>
       <li>Review your age group in Settings.</li>
+      <li>At age 16 or older, manage <a href="#crash-reports">crash reports</a> in Settings.</li>
       <li>
         Change advertising privacy choices when the in-game option is
         available.
