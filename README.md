@@ -21,9 +21,9 @@ the final build's actual ad, age, purchase and local deletion behavior.
 ## Cloudflare
 
 Deploy only the contents of out/ to the leskstudios Pages project via
-Cloudflare’s direct upload. Include _headers and _redirects. A Git push alone
+Cloudflare’s direct upload. Include _headers. Keep no-transform so Cloudflare leaves the script-free\ncontact links intact. A Git push alone
 does not deploy the site. Keep the apex and www attached as custom domains.
-Verify HTTPS, the www redirect, a 404 response for unknown URLs, and these
+Configure the www-to-apex redirect as a Cloudflare zone rule, preserving\npaths and query strings. Verify HTTPS, the www redirect, a 404 response for unknown URLs, and these
 public paths after each deployment.
 
 - /

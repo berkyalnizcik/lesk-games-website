@@ -61,7 +61,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
   const files = (await readdir(root, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile()).map(entry => entry.name).sort();
   assert.deepEqual(files, [
-    "404.html", "_headers", "_redirects", "app-ads.txt", "daily-math-puzzle.html",
+    "404.html", "_headers", "app-ads.txt", "daily-math-puzzle.html",
     "daily-math-puzzle.html", "index.html", "lesk-studios-header.jpg",
     "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
   ]);
@@ -72,7 +72,8 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
     "Strict-Transport-Security: max-age=", "Referrer-Policy: no-referrer",
   ]) assert.ok(headers.includes(directive), directive);
   assert.doesNotMatch(headers, /unsafe-inline|unsafe-eval/);
-  assert.match(await read("_redirects"), /^https:\/\/www\.leskstudios\.com\/\* https:\/\/leskstudios\.com\/:splat 301$/m);
+  // Cloudflare email obfuscation would inject a script that CSP deliberately blocks.
+  assert.match(headers, /Cache-Control: .*no-transform/);
   assert.match(await read("robots.txt"), /^Allow: \/$/m);
   assert.doesNotMatch(await read("site.css"), /@import|url\(/);
 });

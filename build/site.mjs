@@ -54,7 +54,7 @@ await mkdir(out);
 for (const page of pages) await render(...page);
 await render("/404", "Page not found", "Return to LeskStudios.");
 await copyFile(new URL("app/globals.css", root), new URL("site.css", out));
-for (const asset of ["lesk-studios.png", "lesk-studios-header.jpg", "app-ads.txt", "_headers", "_redirects"]) {
+for (const asset of ["lesk-studios.png", "lesk-studios-header.jpg", "app-ads.txt", "_headers"]) {
   await copyFile(new URL("public/" + asset, root), new URL(asset, out));
 }
 await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
