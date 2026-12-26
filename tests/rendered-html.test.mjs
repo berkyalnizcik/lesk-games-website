@@ -1,36 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-async function render(pathname = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set(
-    "test",
-    `${process.pid}-${Date.now()}-${pathname}`,
-  );
-  const { default: worker } = await import(workerUrl.href);
+import { readFile, readdir } from "node:fs/promises";
 
-  return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
-}
+const root = new URL("../out/", import.meta.url);
+const read = path => readFile(new URL(path, root), "utf8");
+const page = path => read(path === "/" ? "index.html" : path.slice(1) + ".html");
 
-test("server-renders the LeskStudios landing page", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
+test("renders the LeskStudios landing page", async () => {
+  const html = await page("/");
   assert.match(html, /<title>LeskStudios<\/title>/i);
   assert.match(html, /Playful ideas\./);
   assert.match(html, /Small studio, bright ideas/);
@@ -41,10 +19,7 @@ test("server-renders the LeskStudios landing page", async () => {
 });
 
 test("publishes the Daily Math Puzzle privacy policy", async () => {
-  const response = await render("/privacy/daily-math-puzzle");
-  assert.equal(response.status, 200);
-
-  const html = await response.text();
+  const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
   assert.match(html, /Daily Math Puzzle Privacy Policy/);
   assert.match(html, /Advertising and consent/);
   assert.match(html, /Google Mobile Ads/);
@@ -63,11 +38,7 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
 });
 
 test("offers help and a direct way to report an inappropriate ad", async () => {
-  const response = await render("/support/daily-math-puzzle");
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
+  const html = await page("/support/daily-math-puzzle");
   assert.match(html, /Daily Math Puzzle Support/);
   assert.match(html, /Missing coins or progress/);
   assert.match(html, /href="#report-ad"/);
@@ -80,11 +51,55 @@ test("offers help and a direct way to report an inappropriate ad", async () => {
 });
 
 test("publishes the authorized AdMob seller declaration", async () => {
-  const response = await render("/app-ads.txt");
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/i);
   assert.equal(
-    await response.text(),
+    await read("app-ads.txt"),
     "google.com, pub-4334396774275864, DIRECT, f08c47fec0942fa0\n",
   );
+});
+
+test("ships only the static site and safe Cloudflare configuration", async () => {
+  const files = (await readdir(root, { recursive: true, withFileTypes: true }))
+    .filter(entry => entry.isFile()).map(entry => entry.name).sort();
+  assert.deepEqual(files, [
+    "404.html", "_headers", "_redirects", "app-ads.txt", "daily-math-puzzle.html",
+    "daily-math-puzzle.html", "index.html", "lesk-studios-header.jpg",
+    "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
+  ]);
+  const headers = await read("_headers");
+  for (const directive of [
+    "default-src 'none'", "frame-ancestors 'none'", "base-uri 'none'",
+    "form-action 'none'", "X-Content-Type-Options: nosniff",
+    "Strict-Transport-Security: max-age=", "Referrer-Policy: no-referrer",
+  ]) assert.ok(headers.includes(directive), directive);
+  assert.doesNotMatch(headers, /unsafe-inline|unsafe-eval/);
+  assert.match(await read("_redirects"), /^https:\/\/www\.leskstudios\.com\/\* https:\/\/leskstudios\.com\/:splat 301$/m);
+  assert.match(await read("robots.txt"), /^Allow: \/$/m);
+  assert.doesNotMatch(await read("site.css"), /@import|url\(/);
+});
+
+test("all links and anchors resolve without scripting or third-party assets", async () => {
+  const origin = "https://leskstudios.com";
+  const sitemap = await read("sitemap.xml");
+  for (const path of ["/", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/404"]) {
+    const html = await page(path);
+    assert.doesNotMatch(html, /chatgpt\.site|leskgames|<script|<form|<iframe|\s(?:style|on\w+)=/i);
+    assert.equal(html.match(/<h1>/g)?.length, 1);
+    if (path === "/404") assert.match(html, /content="noindex"/);
+    else {
+      assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+      assert.ok(sitemap.includes("<loc>" + origin + path + "</loc>"));
+    }
+    for (const [, tag, raw] of html.matchAll(/<(a|link|img)\s[^>]*?(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(raw, origin + path);
+      if (url.origin !== origin) {
+        assert.equal(tag, "a");
+        assert.match(raw, /^(https:\/\/|mailto:byalnzck@gmail\.com)/);
+      } else if (tag === "a") {
+        const dest = await page(url.pathname);
+        if (url.hash) assert.ok(dest.includes('id="' + url.hash.slice(1) + '"'), raw);
+      } else if (url.pathname.includes(".")) {
+        await readFile(new URL(url.pathname.slice(1), root));
+      }
+    }
+  }
 });

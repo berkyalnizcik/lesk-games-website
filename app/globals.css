@@ -1,4 +1,8 @@
-@import "tailwindcss";
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { font-weight: 800; }
+h2, h3 { line-height: 1.12; }
+.flex-wrap { flex-wrap: wrap; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
 
 :root {
   --background: #08051f;
@@ -363,4 +367,22 @@ footer a {
   .about-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.legal-content {
+  overflow-wrap: anywhere;
+}
+
+.legal-content p {
+  text-wrap: pretty;
+}
+
+@media (max-width: 400px) {
+  .brand { gap: 7px; font-size: 0.96rem; }
+  .hero h1 { font-size: clamp(2.4rem, 13.6vw, 3.4rem); line-height: 1; }
+  .contact-card { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
