@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build/site.mjs",
-    "test": "node build/site.mjs && node --test tests/*.test.mjs"
+    "test": "node build/site.mjs && node --test tests/rendered-html.test.mjs",
+    "test:live": "node build/site.mjs && node --test tests/live.test.mjs"
   }
 }

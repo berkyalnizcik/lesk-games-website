@@ -10,7 +10,7 @@ installation. The previous Sites project ID is retained only as historical metad
 Using Node.js 22.13 or later, run the following from the repository root.
 
     node build/site.mjs
-    node --test tests/*.test.mjs
+    node --test tests/rendered-html.test.mjs
 
 The build recreates the ignored out/ directory using a fixed list of pages
 and public files. Edit the HTML in app/, the shared head in build/site.mjs
@@ -20,18 +20,22 @@ the final build's actual ad, age, purchase and local deletion behavior.
 
 ## Cloudflare
 
-Deploy only the contents of out/ to the leskstudios Pages project via
-Cloudflare’s direct upload. Include _headers. Keep no-transform so Cloudflare leaves the script-free\ncontact links intact. A Git push alone
-does not deploy the site. Keep the apex and www attached as custom domains.
-Configure the www-to-apex redirect as a Cloudflare zone rule, preserving\npaths and query strings. Verify HTTPS, the www redirect, a 404 response for unknown URLs, and these
-public paths after each deployment.
+Deploy only the contents of `out/` to the **leskstudios** Pages project with
+Cloudflare Direct Upload. Include `_headers`. Keep `no-transform` to preserve
+the email links without injecting a script. Publishing and pushing to GitHub
+are separate steps.
 
-- /
-- /privacy/daily-math-puzzle
-- /support/daily-math-puzzle#report-ad
-- /app-ads.txt
-- /robots.txt
-- /sitemap.xml
+Attach both leskstudios.com and www.leskstudios.com to Pages. In the zone,
+keep the 301 redirect from `https://www.leskstudios.com/*` to
+`https://leskstudios.com/${1}` with query string preservation enabled.
+
+After the deployment, check the public URLs, content, headers, 404 status and
+redirects against a fresh local build.
+
+    node build/site.mjs
+    node --test tests/live.test.mjs
+
+The live checks require internet access. The default test command stays offline.
 
 Keep the store website and marketing URLs at the HTTPS root so that the
 AdMob crawler can find app-ads.txt. Use the full privacy and support paths
