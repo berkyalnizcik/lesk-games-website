@@ -106,8 +106,9 @@
       full payment card details.
     </p>
     <p>
-      At startup, the game uses Unity In-App Purchasing (Unity IAP) to
-      connect to the store and check available products and purchases.
+      The game connects to the store through Unity In-App Purchasing
+      (Unity IAP) only after you choose an age group or the game finds
+      a saved age choice. It checks available products and purchases.
       Before connecting, the game sets Unity IAP&apos;s advertising and
       analytics consent choices to denied. The iOS build also disables
       Unity IAP&apos;s access to the advertising identifier (IDFA). These
@@ -155,8 +156,11 @@
       may still process information as described above.
     </p>
     <p>
-      Changing a saved minor age group to an older group requires a parent
-      or guardian review screen. A birth year entered on that screen is
+      A parent or guardian check appears before a player can change a
+      saved age group from a minor to an older group. For players under 13,
+      the same check appears before buying coins, opening the ad report
+      page or visiting this privacy policy from the game.
+      A birth year entered on that screen is
       checked temporarily, cleared, and is not saved or uploaded. This
       local check does not verify identity or establish legally verified
       parental consent. Parents or guardians can contact LeskStudios using

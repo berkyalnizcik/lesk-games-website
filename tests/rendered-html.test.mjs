@@ -37,6 +37,16 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /byalnzck@gmail\.com/);
 });
 
+test("explains when the store connects and when a parent check appears", async () => {
+  const policy = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  assert.match(policy, /only after you choose an age group or the game finds a saved age choice/);
+  assert.match(policy, /under 13, the same check appears before buying coins, opening the ad report page or visiting this privacy policy/);
+  assert.doesNotMatch(policy, /At startup, the game uses Unity In-App Purchasing/);
+  const support = (await page("/support/daily-math-puzzle")).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+  assert.match(support, /Settings, choose About Ads and tap Report an Ad/);
+  assert.match(support, /Players under 13 will see a parent or guardian check first/);
+});
+
 test("explains Daily Puzzle privacy choices and retention", async () => {
   const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
   assert.match(html, /up to 400 calendar entries/);
