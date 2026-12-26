@@ -40,6 +40,9 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
 test("explains Daily Puzzle privacy choices and retention", async () => {
   const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
   assert.match(html, /up to 400 calendar entries/);
+  assert.match(html, /Android or iCloud backup/);
+  assert.match(html, /analytics consent choices to denied/);
+  assert.match(html, /advertising identifier \(IDFA\)/);
   assert.match(html, /sharing and reminders<\/h2> <p> [^<]*age group of 13 or older/);
   assert.match(html, /share menu[^<]*does not include your username/);
   assert.match(html, /schedules reminders on your device[^<]*one notification per day for up to seven days at a time/);

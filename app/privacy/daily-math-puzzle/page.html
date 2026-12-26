@@ -40,8 +40,9 @@
       profile, progress, Daily Puzzle history, achievements, records and
       settings. It also cancels scheduled reminders. The game keeps your
       coin balance, purchase-delivery record, and advertising age-group choice.
-      Depending on your settings, Android may back up local game data
-      or transfer it when you change devices.
+      Your device may include local game data in an Android or iCloud
+      backup, or transfer it when you change devices. You can manage these
+      backups in your device settings. LeskStudios cannot access them.
     </p>
 
     <h2>Daily Puzzle sharing and reminders</h2>
@@ -107,10 +108,16 @@
     <p>
       At startup, the game uses Unity In-App Purchasing (Unity IAP) to
       connect to the store and check available products and purchases.
+      Before connecting, the game sets Unity IAP&apos;s advertising and
+      analytics consent choices to denied. The iOS build also disables
+      Unity IAP&apos;s access to the advertising identifier (IDFA). These
+      settings apply to purchases. Google Mobile Ads has separate settings.
+    </p>
+    <p>
       When you start a purchase, Unity collects information about the order,
       including the product, price and transaction details returned by the
-      store. Unity also collects identifiers for the device, installation
-      and session, along with technical details such as device model,
+      store. Unity may also collect device, installation and session
+      identifiers, along with technical details such as device model,
       operating system, language and region. It may estimate your country
       from your IP address.
     </p>
