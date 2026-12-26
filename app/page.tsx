@@ -34,8 +34,8 @@ export default function Home() {
         <p className="eyebrow">Independent mobile games</p>
         <h1>Playful ideas.<br />Thoughtful games.</h1>
         <p className="hero-copy">
-          LeskStudios creates approachable mobile experiences designed to make
-          every short play session feel rewarding.
+          LeskStudios makes mobile games for kids and adults.
+          Start with a quick puzzle and see how far you can go.
         </p>
       </section>
 
@@ -46,12 +46,12 @@ export default function Home() {
         </div>
         <div className="about-grid">
           <p>
-            LeskStudios is an independent game studio focused on polished mobile
-            experiences that are simple to start and satisfying to master.
+            We&apos;re an independent studio making games that fit into a few
+            minutes of your day.
           </p>
           <p>
-            We build with curiosity, clear design, and respect for the
-            player&apos;s time—one thoughtful game at a time.
+            We start with simple rules and introduce new challenges as you
+            play, so there&apos;s always another skill to practice.
           </p>
         </div>
       </section>
@@ -70,12 +70,17 @@ export default function Home() {
             <p className="card-kicker">Coming to mobile</p>
             <h3>Daily Math Puzzle</h3>
             <p>
-              Quick arithmetic challenges, daily quizzes, achievements, and
-              progressive game modes for building a sharper math habit.
+              Start with simple sums, earn stars and unlock tougher stages.
+              Try the daily quiz or replay a round to beat your best score.
             </p>
-            <Link className="text-link" href="/privacy/daily-math-puzzle">
-              Privacy Policy <span aria-hidden="true">→</span>
-            </Link>
+            <div className="footer-links flex-wrap">
+              <Link className="text-link" href="/support/daily-math-puzzle">
+                Game support
+              </Link>
+              <Link className="text-link" href="/privacy/daily-math-puzzle">
+                Privacy Policy
+              </Link>
+            </div>
           </div>
         </article>
       </section>
