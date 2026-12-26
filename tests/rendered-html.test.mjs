@@ -37,6 +37,15 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /byalnzck@gmail\.com/);
 });
 
+test("explains Daily Puzzle privacy choices and retention", async () => {
+  const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  assert.match(html, /up to 400 calendar entries/);
+  assert.match(html, /sharing and reminders<\/h2> <p> [^<]*age group of 13 or older/);
+  assert.match(html, /share menu[^<]*does not include your username/);
+  assert.match(html, /schedules reminders on your device[^<]*one notification per day for up to seven days at a time/);
+  assert.match(html, /Remove All Data<\/strong>[^<]*cancels scheduled reminders/);
+});
+
 test("offers help and a direct way to report an inappropriate ad", async () => {
   const html = await page("/support/daily-math-puzzle");
   assert.match(html, /Daily Math Puzzle Support/);
