@@ -88,6 +88,7 @@ main {
   align-items: center;
 }
 
+.nav-link[aria-current],
 .nav-link:hover,
 .text-link:hover {
   color: var(--cyan);
@@ -143,6 +144,23 @@ h1 {
   color: var(--muted);
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
   line-height: 1.7;
+}
+
+.hero-links,
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 36px 0 0;
+}
+
+.page-hero {
+  padding: clamp(64px, 9vw, 112px) 0 clamp(36px, 5vw, 56px);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.6rem, 8vw, 5.8rem);
+  line-height: 0.98;
 }
 
 .about {
@@ -207,6 +225,7 @@ h1 {
     inset 0 1px rgba(255, 255, 255, 0.2);
 }
 
+.game-copy h2,
 .game-copy h3 {
   margin: 0 0 18px;
   font-size: clamp(2rem, 5vw, 4.2rem);
@@ -359,11 +378,14 @@ footer a {
   }
 }
 
-@media (max-width: 500px) {
+/* The footer also links to every page, so the narrowest phones can drop one. */
+@media (max-width: 340px) {
   .nav-links .nav-link:first-child {
     display: none;
   }
+}
 
+@media (max-width: 500px) {
   .about-grid {
     grid-template-columns: 1fr;
   }

@@ -5,6 +5,8 @@ import test from "node:test";
 const base = "https://leskstudios.com";
 const files = [
   ["/", "index.html", "text/html"],
+  ["/about", "about.html", "text/html"],
+  ["/games", "games.html", "text/html"],
   ["/privacy/daily-math-puzzle", "privacy/daily-math-puzzle.html", "text/html"],
   ["/support/daily-math-puzzle", "support/daily-math-puzzle.html", "text/html"],
   ["/app-ads.txt", "app-ads.txt", "text/plain"],

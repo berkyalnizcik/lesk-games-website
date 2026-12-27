@@ -18,6 +18,9 @@ and the rules in public/. Keep the publisher line in public/app-ads.txt
 in sync with AdMob. Before releasing a game version, compare the policy with
 the final build's actual ad, age, purchase and local deletion behavior.
 
+Menu items are real pages (`/about`, `/games`), never `/#section` links. Keep the
+`#report-ad` and `#crash-reports` anchors: the game and the store forms open them.
+
 ## Cloudflare
 
 Deploy only the contents of `out/` to the **leskstudios** Pages project with

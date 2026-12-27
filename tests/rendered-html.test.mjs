@@ -11,11 +11,22 @@ test("renders the LeskStudios landing page", async () => {
   const html = await page("/");
   assert.match(html, /<title>LeskStudios<\/title>/i);
   assert.match(html, /Playful ideas\./);
-  assert.match(html, /Small studio, bright ideas/);
   assert.match(html, /Daily Math Puzzle/);
   assert.match(html, /Privacy Policy/);
   assert.match(html, /href="\/support\/daily-math-puzzle"/);
   assert.doesNotMatch(html, /Your site is taking shape|react-loading-skeleton/i);
+});
+
+test("gives About and Games their own addresses", async () => {
+  assert.match(await page("/about"), /<h1>Small studio, bright ideas<\/h1>/);
+  assert.match(await page("/games"), /<h2>Daily Math Puzzle<\/h2>/);
+  for (const path of ["/", "/about", "/games"]) {
+    const html = await page(path);
+    assert.doesNotMatch(html, /href="[^"]*#/, path + " must link to pages, not to sections");
+    assert.match(html, /class="nav-link" href="\/about"/);
+    assert.match(html, /class="nav-link" href="\/games"/);
+    if (path !== "/") assert.ok(html.includes(`href="${path}" aria-current="page"`));
+  }
 });
 
 test("publishes the Daily Math Puzzle privacy policy", async () => {
@@ -95,8 +106,8 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
   const files = (await readdir(root, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile()).map(entry => entry.name).sort();
   assert.deepEqual(files, [
-    "404.html", "_headers", "app-ads.txt", "daily-math-puzzle.html",
-    "daily-math-puzzle.html", "index.html", "lesk-studios-header.jpg",
+    "404.html", "_headers", "about.html", "app-ads.txt", "daily-math-puzzle.html",
+    "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
     "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
   ]);
   const headers = await read("_headers");
@@ -115,7 +126,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
 test("all links and anchors resolve without scripting or third-party assets", async () => {
   const origin = "https://leskstudios.com";
   const sitemap = await read("sitemap.xml");
-  for (const path of ["/", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/404"]) {
+  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/404"]) {
     const html = await page(path);
     assert.doesNotMatch(html, /chatgpt\.site|leskgames|<script|<form|<iframe|\s(?:style|on\w+)=/i);
     assert.equal(html.match(/<h1>/g)?.length, 1);

@@ -7,6 +7,8 @@ const out = new URL("out/", root);
 const origin = "https://leskstudios.com";
 const pages = [
   ["/", "LeskStudios", "Independent mobile games for curious minds. Discover Daily Math Puzzle, find help and read our privacy policy."],
+  ["/about", "About", "LeskStudios is a small independent studio making mobile games that fit into a few minutes of your day."],
+  ["/games", "Games", "Mobile games by LeskStudios. Meet Daily Math Puzzle, with ten mental math questions a day and 16 skills to practice."],
   ["/privacy/daily-math-puzzle", "Daily Math Puzzle Privacy Policy", "Learn how Daily Math Puzzle handles game data, crash reports, purchases and advertising, and which settings you can change."],
   ["/support/daily-math-puzzle", "Daily Math Puzzle Support", "Get help with Daily Math Puzzle, ask about a coin purchase or report an inappropriate ad to LeskStudios."],
 ];
