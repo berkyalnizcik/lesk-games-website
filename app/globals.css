@@ -207,6 +207,10 @@ h1 {
   backdrop-filter: blur(20px);
 }
 
+.game-card + .game-card {
+  margin-top: 28px;
+}
+
 .game-mark {
   display: grid;
   aspect-ratio: 1;

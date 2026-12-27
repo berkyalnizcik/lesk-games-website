@@ -9,6 +9,8 @@ const files = [
   ["/games", "games.html", "text/html"],
   ["/privacy/daily-math-puzzle", "privacy/daily-math-puzzle.html", "text/html"],
   ["/support/daily-math-puzzle", "support/daily-math-puzzle.html", "text/html"],
+  ["/privacy/brain-nest", "privacy/brain-nest.html", "text/html"],
+  ["/support/brain-nest", "support/brain-nest.html", "text/html"],
   ["/app-ads.txt", "app-ads.txt", "text/plain"],
   ["/site.css", "site.css", "text/css"],
   ["/robots.txt", "robots.txt", "text/plain"],

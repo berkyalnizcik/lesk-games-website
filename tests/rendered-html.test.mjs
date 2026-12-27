@@ -95,6 +95,20 @@ test("offers help and a direct way to report an inappropriate ad", async () => {
   assert.match(html, /href="\/privacy\/daily-math-puzzle"/);
 });
 
+test("gives Brain Nest its own privacy policy and support page", async () => {
+  const policy = (await page("/privacy/brain-nest")).replace(/\s+/g, " ");
+  const support = (await page("/support/brain-nest")).replace(/\s+/g, " ");
+  for (const html of [policy, support]) assert.doesNotMatch(html, /Daily Math|daily-math-puzzle|Remove All Data|username/);
+  assert.match(policy, /<title>Brain Nest Privacy Policy/);
+  assert.match(policy, /does not start before the game has an age choice or for players under 16/);
+  assert.match(policy, /id="leaderboards"/);
+  assert.match(policy, /under 13, 13–15, 16–17 or 18 and over/);
+  assert.match(policy, /href="\/support\/brain-nest#report-ad"/);
+  assert.match(support, /id="report-ad"/);
+  assert.match(support, /subject=Brain%20Nest%20ad%20report/);
+  assert.match(await page("/games"), /<h2>Brain Nest<\/h2>/);
+});
+
 test("publishes the authorized AdMob seller declaration", async () => {
   assert.equal(
     await read("app-ads.txt"),
@@ -106,8 +120,8 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
   const files = (await readdir(root, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile()).map(entry => entry.name).sort();
   assert.deepEqual(files, [
-    "404.html", "_headers", "about.html", "app-ads.txt", "daily-math-puzzle.html",
-    "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
+    "404.html", "_headers", "about.html", "app-ads.txt", "brain-nest.html", "brain-nest.html",
+    "daily-math-puzzle.html", "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
     "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
   ]);
   const headers = await read("_headers");
@@ -126,7 +140,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
 test("all links and anchors resolve without scripting or third-party assets", async () => {
   const origin = "https://leskstudios.com";
   const sitemap = await read("sitemap.xml");
-  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/404"]) {
+  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/privacy/brain-nest", "/support/brain-nest", "/404"]) {
     const html = await page(path);
     assert.doesNotMatch(html, /chatgpt\.site|leskgames|<script|<form|<iframe|\s(?:style|on\w+)=/i);
     assert.equal(html.match(/<h1>/g)?.length, 1);

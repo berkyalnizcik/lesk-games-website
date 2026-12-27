@@ -11,6 +11,8 @@ const pages = [
   ["/games", "Games", "Mobile games by LeskStudios. Meet Daily Math Puzzle, with ten mental math questions a day and 16 skills to practice."],
   ["/privacy/daily-math-puzzle", "Daily Math Puzzle Privacy Policy", "Learn how Daily Math Puzzle handles game data, crash reports, purchases and advertising, and which settings you can change."],
   ["/support/daily-math-puzzle", "Daily Math Puzzle Support", "Get help with Daily Math Puzzle, ask about a coin purchase or report an inappropriate ad to LeskStudios."],
+  ["/privacy/brain-nest", "Brain Nest Privacy Policy", "Learn how Brain Nest handles game data, crash reports, purchases and advertising, and which settings you can change."],
+  ["/support/brain-nest", "Brain Nest Support", "Get help with Brain Nest, ask about a coin purchase or report an inappropriate ad to LeskStudios."],
 ];
 
 async function write(file, content) {
