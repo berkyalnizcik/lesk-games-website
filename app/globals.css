@@ -373,6 +373,18 @@ footer a {
   background: var(--panel);
 }
 
+.deletion-request {
+  margin-top: 0;
+}
+
+.deletion-request ol {
+  padding-left: 1.5em;
+}
+
+.deletion-request li + li {
+  margin-top: 0.75em;
+}
+
 .contact-card p {
   margin: 6px 0;
 }

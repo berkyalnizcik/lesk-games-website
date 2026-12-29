@@ -95,6 +95,25 @@ test("offers help and a direct way to report an inappropriate ad", async () => {
   assert.match(html, /href="\/privacy\/daily-math-puzzle"/);
 });
 
+test("links to an accessible deletion route with no sign-in or app required", async () => {
+  const path = "/data-deletion/daily-math-puzzle";
+  for (const section of ["privacy", "support"]) {
+    assert.ok((await page("/" + section + "/daily-math-puzzle")).includes('href="' + path + '"'));
+  }
+  const html = (await page(path)).replace(/\s+/g, " ");
+  assert.match(html, /<title>Daily Math Puzzle Data Deletion/);
+  assert.match(html, /mailto:byalnzck@gmail\.com\?subject=Daily%20Math%20Puzzle%20data%20deletion/);
+  assert.match(html, /parent or guardian/);
+  assert.match(html, /uninstalled the game/);
+  assert.match(html, /Settings<\/strong>.*Remove All Data<\/strong>.*Remove Data<\/strong>/);
+  assert.match(html, /coins, purchase delivery record, age group, language and crash reporting preference/);
+  assert.match(html, /lose your coins permanently/);
+  assert.match(html, /Gmail Trash.*up to 30 days/);
+  assert.match(html, /service logs for 30 days/);
+  assert.match(html, /Crashlytics.*after 90 days/);
+  assert.doesNotMatch(html, /Brain Nest|brain-nest/);
+});
+
 test("gives Brain Nest its own privacy policy and support page", async () => {
   const policy = (await page("/privacy/brain-nest")).replace(/\s+/g, " ");
   const support = (await page("/support/brain-nest")).replace(/\s+/g, " ");
@@ -149,7 +168,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
     "404.html", "_headers", "about.html", "app-ads.txt", "brain-nest-daily.jpg",
     "brain-nest-icon.png", "brain-nest-kinds.jpg", "brain-nest-map.jpg",
     "brain-nest.html", "brain-nest.html", "brain-nest.html", "brain-nest.html",
-    "daily-math-puzzle.html", "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
+    "daily-math-puzzle.html", "daily-math-puzzle.html", "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
     "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
   ]);
   const headers = await read("_headers");
@@ -168,7 +187,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
 test("all links and anchors resolve without scripting or third-party assets", async () => {
   const origin = "https://leskstudios.com";
   const sitemap = await read("sitemap.xml");
-  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/brain-nest", "/terms/brain-nest", "/privacy/brain-nest", "/support/brain-nest", "/404"]) {
+  for (const path of ["/", "/about", "/games", "/data-deletion/daily-math-puzzle", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/brain-nest", "/terms/brain-nest", "/privacy/brain-nest", "/support/brain-nest", "/404"]) {
     const html = await page(path);
     assert.doesNotMatch(html, /chatgpt\.site|leskgames|<script|<form|<iframe|\s(?:style|on\w+)=/i);
     assert.equal(html.match(/<h1>/g)?.length, 1);

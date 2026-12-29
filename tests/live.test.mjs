@@ -7,6 +7,7 @@ const files = [
   ["/", "index.html", "text/html"],
   ["/about", "about.html", "text/html"],
   ["/games", "games.html", "text/html"],
+  ["/data-deletion/daily-math-puzzle", "data-deletion/daily-math-puzzle.html", "text/html"],
   ["/privacy/daily-math-puzzle", "privacy/daily-math-puzzle.html", "text/html"],
   ["/support/daily-math-puzzle", "support/daily-math-puzzle.html", "text/html"],
   ["/privacy/brain-nest", "privacy/brain-nest.html", "text/html"],
