@@ -181,6 +181,39 @@ h1 {
   margin: 0;
 }
 
+.about-grid h2 {
+  margin: 0 0 12px;
+  color: var(--foreground);
+  font-size: 1.45rem;
+}
+
+.game-hero h1 {
+  font-size: clamp(3rem, 9vw, 6.4rem);
+}
+
+.game-icon {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 0 30px;
+  border-radius: 26px;
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 28px);
+  max-width: 920px;
+  padding: 0 0 72px;
+}
+
+.screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(10px, 2vw, 24px);
+}
+
 .games {
   padding: 24px 0 120px;
 }

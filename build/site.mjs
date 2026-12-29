@@ -11,6 +11,8 @@ const pages = [
   ["/games", "Games", "Mobile games by LeskStudios. Meet Daily Math Puzzle, with ten mental math questions a day and 16 skills to practice."],
   ["/privacy/daily-math-puzzle", "Daily Math Puzzle Privacy Policy", "Learn how Daily Math Puzzle handles game data, crash reports, purchases and advertising, and which settings you can change."],
   ["/support/daily-math-puzzle", "Daily Math Puzzle Support", "Get help with Daily Math Puzzle, ask about a coin purchase or report an inappropriate ad to LeskStudios."],
+  ["/brain-nest", "Brain Nest: Logic Puzzle Games", "Brain Nest offers 26 types of logic puzzles, three difficulty levels and three new puzzles every day. No account needed."],
+  ["/terms/brain-nest", "Brain Nest Terms of Service", "The terms for playing Brain Nest, with coins, purchases, ads and optional leaderboards."],
   ["/privacy/brain-nest", "Brain Nest Privacy Policy", "Learn how Brain Nest handles game data, crash reports, purchases and advertising, and which settings you can change."],
   ["/support/brain-nest", "Brain Nest Support", "Get help with Brain Nest, ask about a coin purchase or report an inappropriate ad to LeskStudios."],
 ];
@@ -58,7 +60,7 @@ await mkdir(out);
 for (const page of pages) await render(...page);
 await render("/404", "Page not found", "Return to LeskStudios.");
 await copyFile(new URL("app/globals.css", root), new URL("site.css", out));
-for (const asset of ["lesk-studios.png", "lesk-studios-header.jpg", "app-ads.txt", "_headers"]) {
+for (const asset of ["lesk-studios.png", "lesk-studios-header.jpg", "brain-nest-icon.png", "brain-nest-kinds.jpg", "brain-nest-daily.jpg", "brain-nest-map.jpg", "app-ads.txt", "_headers"]) {
   await copyFile(new URL("public/" + asset, root), new URL(asset, out));
 }
 await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);

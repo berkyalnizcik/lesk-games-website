@@ -109,6 +109,32 @@ test("gives Brain Nest its own privacy policy and support page", async () => {
   assert.match(await page("/games"), /<h2>Brain Nest<\/h2>/);
 });
 
+test("describes Brain Nest and links its own policy, terms and support", async () => {
+  const home = (await page("/brain-nest")).replace(/\s+/g, " ");
+  const terms = (await page("/terms/brain-nest")).replace(/\s+/g, " ");
+  for (const html of [home, terms]) assert.doesNotMatch(html, /Daily Math|daily-math-puzzle/);
+  // Google wants the description and these links on the home page of the consent screen.
+  assert.match(home, /<title>Brain Nest: Logic Puzzle Games/);
+  assert.match(home, /26 types of logic puzzles/);
+  assert.match(home, /uses the sign-in only for these leaderboards/);
+  for (const path of ["privacy", "terms", "support"]) assert.ok(home.includes(`href="/${path}/brain-nest"`), path);
+  assert.match(terms, /Coins have no cash value/);
+  assert.match(terms, /statutory rights as a consumer are not affected/);
+  assert.match(await page("/games"), /href="\/brain-nest"/);
+});
+
+test("explains what happens with a Play Games sign-in and how scores are deleted", async () => {
+  const policy = (await page("/privacy/brain-nest")).replace(/\s+/g, " ");
+  assert.match(policy, /stores only a one-way fingerprint of this ID on your device/);
+  const section = policy.match(/<h2 id="delete-scores">(.+?)<h2>/)?.[1] ?? "";
+  assert.match(section, /<strong>Settings<\/strong>, <strong>Privacy<\/strong>, <strong>Leaderboards<\/strong>/);
+  assert.match(section, /setting off before deleting your scores/);
+  assert.match(section, /can make a deleted score reappear/);
+  assert.ok(section.includes('href="https://support.google.com/googleplay/answer/9130646?hl=en"'));
+  assert.ok(section.includes('href="https://www.apple.com/legal/privacy/data/en/game-center/"'));
+  assert.match(section, /does not remove scores held by Google or Apple/);
+});
+
 test("publishes the authorized AdMob seller declaration", async () => {
   assert.equal(
     await read("app-ads.txt"),
@@ -120,7 +146,9 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
   const files = (await readdir(root, { recursive: true, withFileTypes: true }))
     .filter(entry => entry.isFile()).map(entry => entry.name).sort();
   assert.deepEqual(files, [
-    "404.html", "_headers", "about.html", "app-ads.txt", "brain-nest.html", "brain-nest.html",
+    "404.html", "_headers", "about.html", "app-ads.txt", "brain-nest-daily.jpg",
+    "brain-nest-icon.png", "brain-nest-kinds.jpg", "brain-nest-map.jpg",
+    "brain-nest.html", "brain-nest.html", "brain-nest.html", "brain-nest.html",
     "daily-math-puzzle.html", "daily-math-puzzle.html", "games.html", "index.html", "lesk-studios-header.jpg",
     "lesk-studios.png", "robots.txt", "site.css", "sitemap.xml",
   ]);
@@ -140,7 +168,7 @@ test("ships only the static site and safe Cloudflare configuration", async () =>
 test("all links and anchors resolve without scripting or third-party assets", async () => {
   const origin = "https://leskstudios.com";
   const sitemap = await read("sitemap.xml");
-  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/privacy/brain-nest", "/support/brain-nest", "/404"]) {
+  for (const path of ["/", "/about", "/games", "/privacy/daily-math-puzzle", "/support/daily-math-puzzle", "/brain-nest", "/terms/brain-nest", "/privacy/brain-nest", "/support/brain-nest", "/404"]) {
     const html = await page(path);
     assert.doesNotMatch(html, /chatgpt\.site|leskgames|<script|<form|<iframe|\s(?:style|on\w+)=/i);
     assert.equal(html.match(/<h1>/g)?.length, 1);
