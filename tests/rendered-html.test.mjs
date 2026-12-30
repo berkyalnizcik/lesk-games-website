@@ -55,9 +55,29 @@ test("explains age restrictions, control and retention for crash reports", async
   assert.match(section, /on by default.*16 or older/);
   assert.match(section, /does not start before the game has an age choice or for players under 16/);
   assert.match(section, /stack traces.*device model.*installation and session identifiers/);
+  assert.match(section, /handled error.*error type and selected method names.*leaves out the original message and file paths/);
   assert.match(section, /turn off .*Crash Reports.*Settings.*reopen the game/);
   assert.match(section, /starts deleting.*after 90 days/);
   assert.ok(section.includes('href="https://firebase.google.com/support/privacy"'));
+});
+
+test("describes the reward record retained after a Daily Math Puzzle reset on both pages", async () => {
+  const policy = await page("/privacy/daily-math-puzzle");
+  const deletion = await page("/data-deletion/daily-math-puzzle");
+  assert.ok(policy.includes('href="/data-deletion/daily-math-puzzle#device"'));
+  assert.ok(deletion.includes('id="device"'));
+  for (const html of [policy, deletion]) {
+    const text = html.replace(/\s+/g, " ");
+    assert.match(text, /rewarded days, daily tasks, weeks and achievements, your best star count for each stage and your highest level/);
+    assert.match(text, /record stays on your device after a reset/);
+    assert.match(text, /same coins twice/);
+  }
+});
+
+test("explains the platform and age limits for ad personalization", async () => {
+  const text = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  assert.match(text, /disables personalized ads on iOS and for players under 18 on Android/);
+  assert.match(text, /Ad Privacy Options.*supported US states.*opt out of the sale or sharing/);
 });
 
 test("explains when the store connects and when a parent check appears", async () => {

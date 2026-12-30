@@ -44,6 +44,17 @@
       most settings. It also cancels scheduled reminders. The game keeps your
       coin balance, purchase-delivery record, advertising age-group choice,
       language and crash reporting preference.
+    </p>
+    <p>
+      The game also keeps a local record of rewards you have already
+      received so a reset cannot award the same coins twice. This includes
+      rewarded days, daily tasks, weeks and achievements, your best star
+      count for each stage and your highest level. This record stays on
+      your device after a reset. It does not restore your playable progress.
+      See <a href="/data-deletion/daily-math-puzzle#device">how to clear
+      the remaining data</a> and what that means for your coins.
+    </p>
+    <p>
       Your device may include local game data in an Android or iCloud
       backup, or transfer it when you change devices. You can manage these
       backups in your device settings. LeskStudios cannot access them.
@@ -79,12 +90,14 @@
       the game has an age choice or for players under 16.
     </p>
     <p>
-      Firebase receives error messages, stack traces showing where a
-      problem occurred, the state of the game at the time, device model,
-      operating system and app versions, and installation and session
-      identifiers. It may also receive session timing and connection type
-      to measure stability. We don’t add player names, answers or account
-      IDs to reports. We don’t use these reports to target ads.
+      When the game reports a handled error, it sends the error type and
+      selected method names to Firebase. It leaves out the original message
+      and file paths. Automatic crash and Android freeze reports may include
+      stack traces, error details and the state of the game. Firebase may
+      also receive the device model, operating system and app versions,
+      installation and session identifiers, session timing and connection
+      type. We don’t add player names, answers or account IDs to reports.
+      We don’t use these reports to target ads.
     </p>
     <p>
       You can turn off <strong>Crash Reports</strong> in
@@ -107,11 +120,17 @@
       information to provide, measure, secure, and personalize or limit ads.
     </p>
     <p>
+      The game disables personalized ads on iOS and for players under 18
+      on Android. On Android, players aged 18 or older may see personalized
+      ads depending on their choices and location.
+    </p>
+    <p>
       Where required, the game asks for consent before requesting ads. You
       can revisit applicable advertising privacy choices from
       <strong>Ad Privacy Options</strong> in Settings. This entry is shown
       only when Google reports that a privacy-options form is required for
-      your device.
+      your device. In supported US states, use it to opt out of the sale
+      or sharing of personal information for advertising.
     </p>
     <p>
       To learn how ads are selected or report an inappropriate ad, visit
