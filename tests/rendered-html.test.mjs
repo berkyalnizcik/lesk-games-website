@@ -40,7 +40,7 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /estimate your country from your IP address/);
   assert.match(html, /even if you decline personalized ads/);
   assert.match(html, /href="https:\/\/docs\.unity\.com\/en-us\/iap\/privacy-and-consent\/overview"/);
-  assert.match(html, /purchase-delivery record, advertising age-group choice, language and crash reporting preference/);
+  assert.match(html, /purchase-delivery record, age settings, language and crash reporting preference/);
   assert.match(html, /Children/);
   assert.match(html, /under 13, 13–15, 16–17 or 18 and over/);
   assert.match(html, /skips the advertising consent form/);
@@ -60,6 +60,18 @@ test("connects privacy choices and deletion to platform age protections", async 
   assert.match(html, /keeps the last age group.*check no longer applies/);
   assert.match(deletion, /reset also keeps any age group supplied by Google Play or iOS/);
   assert.match(deletion, /href="\/privacy\/daily-math-puzzle#age-groups"/);
+});
+
+test("explains age checks, the timeout and how a late reply changes services", async () => {
+  const policy = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  const support = (await page("/support/daily-math-puzzle")).replace(/\s+/g, " ");
+  assert.match(policy, /saves only the resulting age group on this device/);
+  assert.match(policy, /store stays silent for five seconds.*previously saved store age group/);
+  assert.match(policy, /A late answer still applies/);
+  assert.match(policy, /store’s age group is younger.*does not request ads/);
+  assert.match(policy, /later reports an age group under 16, reporting stops/);
+  assert.match(support, /store reports a younger age group.*stops requesting ads/);
+  assert.match(support, /href="\/privacy\/daily-math-puzzle#age-groups"/);
 });
 
 test("explains age restrictions, control and retention for crash reports", async () => {

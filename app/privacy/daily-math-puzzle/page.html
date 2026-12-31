@@ -43,7 +43,7 @@
       The in-game <strong>Remove All Data</strong> action clears local
       profile, progress, Daily Puzzle history, achievements, records and
       most settings. It also cancels scheduled reminders. The game keeps your
-      coin balance, purchase-delivery record, advertising age-group choice,
+      coin balance, purchase-delivery record, age settings,
       language and crash reporting preference. It also keeps any age group
       supplied by Google Play or iOS, as explained under
       <a href="#age-groups">Children and age groups</a>.
@@ -65,8 +65,8 @@
 
     <h2>Daily Puzzle sharing and reminders</h2>
     <p>
-      Both features are optional and available only if you select an age
-      group of 13 or older.
+      Both features are optional. They are intended for players in an
+      age group of 13 or older.
     </p>
     <p>
       Tap <strong>Share</strong> after a Daily Puzzle to open your device&apos;s
@@ -89,8 +89,9 @@
     <p>
       We use Google Firebase Crashlytics to find and fix crashes, errors
       and, on Android, freezes. Reporting is on by default for players
-      who select an age group of 16 or older. It does not start before
-      the game has an age choice or for players under 16.
+      in an age group of 16 or older. It does not start before
+      the game has an age choice or for players under 16. If the store
+      later reports an age group under 16, reporting stops.
     </p>
     <p>
       When the game reports a handled error, it sends the error type and
@@ -201,21 +202,28 @@
       At launch, the game checks whether Google Play or iOS requires an
       age range for this player. Where required, it requests the range
       through Google Play Age Signals or Apple’s Declared Age Range.
-      The game saves the resulting age group on this device. If the two
-      age groups differ, the game applies the protections for the younger
-      group. For example, a player cannot select an older group to bypass
-      a parent check.
+      The game saves only the resulting age group on this device. It
+      does not forward the store’s raw response to LeskStudios, advertisers
+      or analytics providers. It applies the protections for the younger
+      group and does not use the store’s response to target ads.
+    </p>
+    <p>
+      You can play while the game checks your age group. Ads, the ad
+      consent form, crash reports and the purchase service wait during
+      this check. If the store stays silent for five seconds, these
+      services can start based on your selection and any previously
+      saved store age group. The game keeps waiting if the store is
+      already asking you for a response. A late answer still applies.
     </p>
     <p>
       If the platform cannot respond, the game keeps the last age group
       it received. It clears that group when the platform reports that
-      the check no longer applies. The stricter group can also disable
-      crash reports and limit advertising. When ads are enabled, the game
-      sends Google settings such as child or teen treatment. The game keeps
-      the platform’s original response on the device.
+      the check no longer applies. While the store’s age group is younger
+      than the one selected in the game, the game does not request ads.
+      Google’s ad software may receive child or teen protection settings.
     </p>
     <p>
-      For players under 16, the game requests child-directed advertising
+      When ads are enabled for players under 16, the game requests child-directed advertising
       treatment, marks them as under the age of consent and skips the
       advertising consent form. Players aged 16–17 receive
       Google&apos;s teen advertising treatment. Ad requests use Google&apos;s
