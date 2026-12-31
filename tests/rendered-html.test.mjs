@@ -48,6 +48,20 @@ test("publishes the Daily Math Puzzle privacy policy", async () => {
   assert.match(html, /byalnzck@gmail\.com/);
 });
 
+test("connects privacy choices and deletion to platform age protections", async () => {
+  const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
+  const deletion = (await page("/data-deletion/daily-math-puzzle")).replace(/\s+/g, " ");
+  assert.match(html, /href="#choices"/);
+  const choices = html.match(/<h2 id="choices">(.+?)<\/ul>/)?.[1] ?? "";
+  assert.match(choices, /Ad Privacy Options/);
+  assert.match(choices, /href="\/data-deletion\/daily-math-puzzle"/);
+  assert.match(html, /id="age-groups".*Google Play Age Signals.*Declared Age Range/);
+  assert.match(html, /protections for the younger group/);
+  assert.match(html, /keeps the last age group.*check no longer applies/);
+  assert.match(deletion, /reset also keeps any age group supplied by Google Play or iOS/);
+  assert.match(deletion, /href="\/privacy\/daily-math-puzzle#age-groups"/);
+});
+
 test("explains age restrictions, control and retention for crash reports", async () => {
   const html = (await page("/privacy/daily-math-puzzle")).replace(/\s+/g, " ");
   const section = html.match(/<h2 id="crash-reports">(.+?)<h2>/)?.[1] ?? "";
